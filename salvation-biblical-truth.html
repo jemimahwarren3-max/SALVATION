@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Whole Truth of Salvation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --deep: #0D0A05;
+    --dark: #1A1208;
+    --mid: #2C1F0A;
+    --parchment: #F5EDD6;
+    --cream: #FBF6EC;
+    --text: #2A1F0A;
+    --accent-red: #8B1A1A;
+    --accent-blue: #1A3A5C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--deep);
+    color: var(--parchment);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(139,26,26,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 70%, rgba(26,58,92,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-cross {
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeDown 1s ease forwards 0.3s;
+    text-shadow: 0 0 40px rgba(201,168,76,0.5);
+    letter-spacing: 8px;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1.15;
+    opacity: 0;
+    animation: fadeDown 1s ease forwards 0.6s;
+    text-shadow: 0 2px 30px rgba(201,168,76,0.3);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: rgba(245,237,214,0.7);
+    margin-top: 16px;
+    opacity: 0;
+    animation: fadeDown 1s ease forwards 0.9s;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-verse {
+    margin-top: 40px;
+    padding: 24px 40px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    max-width: 620px;
+    opacity: 0;
+    animation: fadeDown 1s ease forwards 1.2s;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .hero-verse p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.7;
+  }
+
+  .hero-verse cite {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-family: 'Cinzel', serif;
+    color: rgba(201,168,76,0.6);
+    letter-spacing: 0.15em;
+    font-style: normal;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 40px;
+    margin: 60px auto;
+    max-width: 900px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
+  }
+  .divider-icon {
+    color: var(--gold);
+    font-size: 1.2rem;
+    opacity: 0.7;
+  }
+
+  /* Sections */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  .section {
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+
+  .section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-bottom: 24px;
+    line-height: 1.3;
+  }
+
+  .section p {
+    font-size: 1.05rem;
+    color: rgba(245,237,214,0.85);
+    margin-bottom: 18px;
+  }
+
+  /* Verse Cards */
+  .verse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .verse-card {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+    padding: 22px 24px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .verse-card:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .verse-ref {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .verse-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--parchment);
+    line-height: 1.65;
+  }
+
+  /* Truth Blocks */
+  .truth-block {
+    background: linear-gradient(135deg, rgba(26,18,8,0.8), rgba(44,31,10,0.6));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .truth-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .truth-block h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+    letter-spacing: 0.05em;
+  }
+
+  .truth-block p {
+    margin-bottom: 0;
+  }
+
+  .refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .ref-pill {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  /* Warning/Balance Block */
+  .balance-block {
+    background: linear-gradient(135deg, rgba(139,26,26,0.1), rgba(26,58,92,0.1));
+    border: 1px solid rgba(245,237,214,0.1);
+    border-radius: 4px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+  }
+
+  .balance-block h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--parchment);
+    margin-bottom: 14px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+    margin-top: 30px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px rgba(201,168,76,0.5);
+  }
+
+  .timeline-item h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .timeline-item p {
+    margin-bottom: 8px;
+  }
+
+  /* Closing */
+  .closing {
+    text-align: center;
+    padding: 80px 24px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    margin-top: 60px;
+  }
+
+  .closing h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .closing p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: rgba(245,237,214,0.8);
+    max-width: 640px;
+    margin: 0 auto 20px;
+    line-height: 1.7;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Nav */
+  .toc {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,10,5,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 12px 24px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .toc a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(201,168,76,0.6);
+    text-decoration: none;
+    padding: 5px 12px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 20px;
+    transition: all 0.2s ease;
+  }
+  .toc a:hover {
+    color: var(--gold);
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.05);
+  }
+
+  @media (max-width: 600px) {
+    .truth-block, .balance-block { padding: 22px 20px; }
+    .verse-grid { grid-template-columns: 1fr; }
+    .hero-verse { padding: 20px 24px; }
+    .toc { gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-cross">✝</div>
+  <h1>The Whole Truth<br>of Salvation</h1>
+  <p class="hero-subtitle">What it is · What it means · What you become</p>
+  <div class="hero-verse">
+    <p>"For by grace you have been saved through faith, and that not of yourselves; it is the gift of God, not of works, lest anyone should boast."</p>
+    <cite>— Ephesians 2:8–9</cite>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="toc">
+  <a href="#what">What Is It?</a>
+  <a href="#need">Why We Need It</a>
+  <a href="#how">How It Happens</a>
+  <a href="#after">After Salvation</a>
+  <a href="#sin">Sin After Salvation</a>
+  <a href="#process">Lifelong Process</a>
+  <a href="#assurance">Assurance</a>
+  <a href="#summary">Summary</a>
+</nav>
+
+<div class="container">
+
+  <!-- SECTION 1: What is Salvation -->
+  <div class="divider"><span class="divider-icon">✦</span></div>
+  <div class="section" id="what">
+    <div class="section-label">Part I</div>
+    <h2>What Is Salvation?</h2>
+    <p>Salvation is God's rescue of humanity from sin, death, and eternal separation from Him. The Greek word <em>sōtēria</em> means deliverance, preservation, and safety. It is not merely "going to heaven" — it is being fully restored into right relationship with God, both now and forever.</p>
+    <p>Salvation has three dimensions in Scripture: <strong>Justification</strong> (you have been saved — past), <strong>Sanctification</strong> (you are being saved — present), and <strong>Glorification</strong> (you will be saved — future).</p>
+
+    <div class="verse-grid">
+      <div class="verse-card">
+        <span class="verse-ref">John 3:16–17</span>
+        <p class="verse-text">"For God so loved the world that He gave His only begotten Son, that whoever believes in Him should not perish but have everlasting life."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">Romans 6:23</span>
+        <p class="verse-text">"For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">Acts 4:12</span>
+        <p class="verse-text">"Nor is there salvation in any other, for there is no other name under heaven given among men by which we must be saved."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">2 Corinthians 5:17</span>
+        <p class="verse-text">"If anyone is in Christ, he is a new creation; old things have passed away; behold, all things have become new."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">Titus 3:5</span>
+        <p class="verse-text">"Not by works of righteousness which we have done, but according to His mercy He saved us, through the washing of regeneration and renewing of the Holy Spirit."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">Isaiah 53:5</span>
+        <p class="verse-text">"He was wounded for our transgressions, He was bruised for our iniquities; the chastisement for our peace was upon Him, and by His stripes we are healed."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">✦</span></div>
+
+  <!-- SECTION 2: Why We Need It -->
+  <div class="section" id="need">
+    <div class="section-label">Part II</div>
+    <h2>Why Do We Need Salvation?</h2>
+    <p>The Bible is clear: every person is born into a condition of spiritual separation from God because of sin — both Adam's sin inherited by all, and our own personal sins. This is not pessimism; it is the diagnosis that makes the cure meaningful.</p>
+
+    <div class="truth-block">
+      <h3>The Human Condition Before God</h3>
+      <p>We were spiritually dead, enslaved to sin, subject to God's wrath — not because God is cruel, but because He is holy and just, and sin is a real offense against a holy God.</p>
+      <div class="refs">
+        <span class="ref-pill">Romans 3:23</span>
+        <span class="ref-pill">Romans 5:12</span>
+        <span class="ref-pill">Ephesians 2:1–3</span>
+        <span class="ref-pill">Isaiah 59:2</span>
+        <span class="ref-pill">Psalm 51:5</span>
+      </div>
+    </div>
+
+    <div class="verse-grid">
+      <div class="verse-card">
+        <span class="verse-ref">Romans 3:23</span>
+        <p class="verse-text">"For all have sinned and fall short of the glory of God."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">Ephesians 2:1</span>
+        <p class="verse-text">"You were dead in your trespasses and sins, in which you formerly walked according to the course of this world."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">Romans 5:12</span>
+        <p class="verse-text">"Therefore, just as through one man sin entered the world, and death through sin, and thus death spread to all men, because all sinned."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">✦</span></div>
+
+  <!-- SECTION 3: How Salvation Happens -->
+  <div class="section" id="how">
+    <div class="section-label">Part III</div>
+    <h2>How Does Salvation Happen?</h2>
+    <p>Salvation is entirely God's initiative and gift — but it requires a real, personal response from you. The Bible speaks of repentance, faith, confession, and surrender as the human response to God's grace.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>1. God's Grace Draws You</h4>
+        <p>No one seeks God on their own. God's grace works first — convicting, drawing, awakening your heart to your need.</p>
+        <div class="refs"><span class="ref-pill">John 6:44</span><span class="ref-pill">Romans 2:4</span><span class="ref-pill">Ephesians 2:4–5</span></div>
+      </div>
+      <div class="timeline-item">
+        <h4>2. Repentance — Turning Away</h4>
+        <p>Repentance is not just feeling sorry; it is a genuine change of mind and direction — turning from sin and toward God. It is the first command Jesus preached (Mark 1:15).</p>
+        <div class="refs"><span class="ref-pill">Acts 2:38</span><span class="ref-pill">Acts 3:19</span><span class="ref-pill">2 Corinthians 7:10</span><span class="ref-pill">Luke 13:3</span></div>
+      </div>
+      <div class="timeline-item">
+        <h4>3. Faith in Jesus Christ</h4>
+        <p>Believing is not intellectual acknowledgment — it is trusting, depending on, and committing to Jesus as Lord and Saviour. "Even the demons believe — and tremble" (James 2:19). Saving faith is a whole-life trust.</p>
+        <div class="refs"><span class="ref-pill">John 3:16</span><span class="ref-pill">Romans 10:9–10</span><span class="ref-pill">Acts 16:31</span><span class="ref-pill">Galatians 2:20</span></div>
+      </div>
+      <div class="timeline-item">
+        <h4>4. Confession and Surrender</h4>
+        <p>Acknowledging Jesus as Lord with your mouth is tied to the heart's belief. Lordship is essential — you cannot accept Jesus as Saviour while rejecting Him as Lord.</p>
+        <div class="refs"><span class="ref-pill">Romans 10:9–10</span><span class="ref-pill">Luke 9:23</span><span class="ref-pill">Matthew 16:24</span></div>
+      </div>
+      <div class="timeline-item">
+        <h4>5. New Birth — Regeneration</h4>
+        <p>At the moment of genuine faith and repentance, the Holy Spirit causes a spiritual rebirth. This is the new birth Jesus described — not a reform but a resurrection.</p>
+        <div class="refs"><span class="ref-pill">John 3:3–8</span><span class="ref-pill">Ezekiel 36:26–27</span><span class="ref-pill">1 Peter 1:23</span><span class="ref-pill">Titus 3:5</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">✦</span></div>
+
+  <!-- SECTION 4: After Salvation — What Changes -->
+  <div class="section" id="after">
+    <div class="section-label">Part IV</div>
+    <h2>What Happens After Salvation?<br>Who Are You Now?</h2>
+    <p>Salvation is not just a legal transaction — it changes your identity, your nature, your standing before God, and your destiny. These are not feelings; they are facts declared by God over your life.</p>
+
+    <div class="truth-block">
+      <h3>✦ You Are Justified — Declared Righteous</h3>
+      <p>God legally declares you righteous — not because you earned it, but because Christ's righteousness is credited to you. Your record before God is wiped clean and replaced with the perfect righteousness of Jesus.</p>
+      <div class="refs">
+        <span class="ref-pill">Romans 5:1</span><span class="ref-pill">Romans 4:5</span><span class="ref-pill">2 Corinthians 5:21</span><span class="ref-pill">Galatians 2:16</span>
+      </div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ You Are Adopted as a Child of God</h3>
+      <p>You are no longer a slave to sin or a stranger to God. You receive the spirit of adoption and can call God "Abba" — Father. You are an heir of God and co-heir with Christ.</p>
+      <div class="refs">
+        <span class="ref-pill">Romans 8:14–17</span><span class="ref-pill">John 1:12</span><span class="ref-pill">Galatians 4:4–7</span><span class="ref-pill">1 John 3:1</span>
+      </div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ You Are Indwelt by the Holy Spirit</h3>
+      <p>The Spirit of God takes up permanent residence in you. He seals you, guides you, gives you power over sin, produces fruit in your character, and intercedes for you in prayer.</p>
+      <div class="refs">
+        <span class="ref-pill">1 Corinthians 6:19</span><span class="ref-pill">Romans 8:9–11</span><span class="ref-pill">Ephesians 1:13–14</span><span class="ref-pill">John 14:16–17</span>
+      </div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ You Are Reconciled — At Peace with God</h3>
+      <p>The enmity between you and God is ended. You are no longer under His wrath. You have been brought near through the blood of Christ and you have access to God freely.</p>
+      <div class="refs">
+        <span class="ref-pill">Romans 5:10–11</span><span class="ref-pill">Ephesians 2:13–16</span><span class="ref-pill">Colossians 1:21–22</span><span class="ref-pill">Romans 8:1</span>
+      </div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ You Are a New Creation</h3>
+      <p>Your old self — your identity as a sinner enslaved to sin — has died with Christ. You are a genuinely new person. Old spiritual nature: gone. New nature in Christ: given.</p>
+      <div class="refs">
+        <span class="ref-pill">2 Corinthians 5:17</span><span class="ref-pill">Romans 6:4–6</span><span class="ref-pill">Galatians 2:20</span><span class="ref-pill">Colossians 3:3</span>
+      </div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ You Have Eternal Life — Now</h3>
+      <p>Eternal life is not only a future destination; it begins now. It is knowing God personally (John 17:3). You are already seated with Christ in heavenly places in a spiritual sense.</p>
+      <div class="refs">
+        <span class="ref-pill">John 5:24</span><span class="ref-pill">1 John 5:11–13</span><span class="ref-pill">Ephesians 2:6</span><span class="ref-pill">John 17:3</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">✦</span></div>
+
+  <!-- SECTION 5: The Hard Truth About Sin -->
+  <div class="section" id="sin">
+    <div class="section-label">Part V — The Hard Truth</div>
+    <h2>Are You Free From Sin? Are You Immune?</h2>
+    <p>This is where honesty is crucial. The Bible gives a <em>balanced and realistic</em> answer — one that is neither discouraging nor falsely optimistic.</p>
+
+    <div class="balance-block">
+      <h3>⚠ You Are NOT Immune to Sin After Salvation</h3>
+      <p style="color: rgba(245,237,214,0.85); margin-bottom: 14px;">The apostle John wrote to <em>believers</em>: <em>"If we say we have no sin, we deceive ourselves, and the truth is not in us"</em> (1 John 1:8). Paul himself — the greatest apostle — wrestled with indwelling sin throughout his life (Romans 7:14–25). The flesh does not disappear at salvation; it is brought under new management.</p>
+      <div class="refs"><span class="ref-pill">1 John 1:8–10</span><span class="ref-pill">Romans 7:14–25</span><span class="ref-pill">Galatians 5:17</span><span class="ref-pill">1 Corinthians 10:12</span></div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ But You Are FREE From Sin's Dominion</h3>
+      <p>You are no longer sin's slave. Sin no longer has the final word over your life. You now have the power — through the Holy Spirit — to say no to sin. This is the freedom Paul describes in Romans 6.</p>
+      <div class="refs"><span class="ref-pill">Romans 6:6–7</span><span class="ref-pill">Romans 6:14</span><span class="ref-pill">Romans 8:13</span><span class="ref-pill">1 Corinthians 10:13</span><span class="ref-pill">Galatians 5:16</span></div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ You Have a Restored Way Back When You Fall</h3>
+      <p>God anticipates that believers will sin. He does not abandon them — He has provided a path of restoration through honest confession and the ongoing intercession of Jesus.</p>
+      <div class="refs"><span class="ref-pill">1 John 1:9</span><span class="ref-pill">1 John 2:1–2</span><span class="ref-pill">Hebrews 4:15–16</span><span class="ref-pill">Psalm 32:5</span></div>
+    </div>
+
+    <div class="balance-block">
+      <h3>⚠ Salvation Is Not a License to Sin</h3>
+      <p style="color: rgba(245,237,214,0.85); margin-bottom: 14px;">Paul directly addresses those who might think grace makes sin harmless: <em>"Shall we go on sinning so that grace may increase? By no means! We are those who have died to sin; how can we live in it any longer?"</em> (Romans 6:1–2). Willful, continued, unrepentant sin is incompatible with genuine salvation — not because it removes your salvation, but because it reveals the heart has not truly turned.</p>
+      <div class="refs"><span class="ref-pill">Romans 6:1–2</span><span class="ref-pill">1 John 3:6–9</span><span class="ref-pill">Hebrews 10:26–27</span><span class="ref-pill">Matthew 7:21–23</span></div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">✦</span></div>
+
+  <!-- SECTION 6: The Life Process -->
+  <div class="section" id="process">
+    <div class="section-label">Part VI</div>
+    <h2>What Does Your Life Become?<br>The Ongoing Process</h2>
+    <p>Salvation is an event that begins a <em>lifelong process</em> called <strong>Sanctification</strong> — being progressively transformed into the image of Christ. You are not suddenly perfect; you are permanently being made holy.</p>
+
+    <div class="truth-block">
+      <h3>✦ Sanctification — Becoming Like Christ</h3>
+      <p>The Spirit of God works in you to conform you to the character of Jesus. This is a collaboration — God works in you, and you work out what God has placed in you. It is a real transformation of desires, values, habits, and character.</p>
+      <div class="refs"><span class="ref-pill">Philippians 2:12–13</span><span class="ref-pill">Romans 8:29</span><span class="ref-pill">2 Corinthians 3:18</span><span class="ref-pill">1 Thessalonians 4:3</span><span class="ref-pill">Hebrews 12:14</span></div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ Bearing the Fruit of the Spirit</h3>
+      <p>Your character begins to produce supernatural fruit — not by trying harder, but by abiding in Christ. Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control become the mark of a Spirit-filled life.</p>
+      <div class="refs"><span class="ref-pill">Galatians 5:22–23</span><span class="ref-pill">John 15:1–5</span><span class="ref-pill">Colossians 1:10</span></div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ Walking in the Spirit</h3>
+      <p>The saved life is meant to be Spirit-led — not a struggle of willpower, but a surrendered walk. The key to overcoming sin is not trying harder; it is walking in step with the Holy Spirit moment by moment.</p>
+      <div class="refs"><span class="ref-pill">Galatians 5:16</span><span class="ref-pill">Romans 8:1–14</span><span class="ref-pill">Ephesians 5:18</span></div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ Renewed Mind — Transformation</h3>
+      <p>Your mind is progressively renewed through Scripture, prayer, and fellowship. You begin to see the world, yourself, and others through God's eyes. Old patterns of thinking are dismantled and rebuilt.</p>
+      <div class="refs"><span class="ref-pill">Romans 12:2</span><span class="ref-pill">Ephesians 4:22–24</span><span class="ref-pill">Colossians 3:10</span><span class="ref-pill">Psalm 119:11</span></div>
+    </div>
+
+    <div class="truth-block">
+      <h3>✦ A Life of Purpose and Mission</h3>
+      <p>You are saved not only from something — you are saved <em>to</em> something. Good works prepared before time, a calling, and a mission to make disciples and reflect God's glory in the world.</p>
+      <div class="refs"><span class="ref-pill">Ephesians 2:10</span><span class="ref-pill">Matthew 28:18–20</span><span class="ref-pill">1 Peter 2:9</span><span class="ref-pill">2 Corinthians 5:18–20</span></div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">✦</span></div>
+
+  <!-- SECTION 7: Assurance -->
+  <div class="section" id="assurance">
+    <div class="section-label">Part VII</div>
+    <h2>Can You Know You Are Saved?<br>The Assurance of Salvation</h2>
+    <p>Yes. The Bible explicitly states that you can <em>know</em> you have eternal life — this is not arrogance; it is trusting God's Word over your feelings. Assurance is grounded in what <em>God</em> has done, not what you have done.</p>
+
+    <div class="verse-grid">
+      <div class="verse-card">
+        <span class="verse-ref">1 John 5:13</span>
+        <p class="verse-text">"These things I have written to you who believe in the name of the Son of God, that you may <em>know</em> that you have eternal life."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">John 10:27–29</span>
+        <p class="verse-text">"My sheep hear My voice... I give them eternal life, and they shall never perish; neither shall anyone snatch them out of My hand."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">Romans 8:38–39</span>
+        <p class="verse-text">"Neither death nor life... nor any other created thing shall be able to separate us from the love of God which is in Christ Jesus our Lord."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">Philippians 1:6</span>
+        <p class="verse-text">"Being confident of this very thing, that He who has begun a good work in you will complete it until the day of Jesus Christ."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">Romans 8:16</span>
+        <p class="verse-text">"The Spirit Himself bears witness with our spirit that we are children of God."</p>
+      </div>
+      <div class="verse-card">
+        <span class="verse-ref">2 Timothy 1:12</span>
+        <p class="verse-text">"I know whom I have believed, and am persuaded that He is able to keep what I have committed to Him until that Day."</p>
+      </div>
+    </div>
+
+    <div class="truth-block" style="margin-top: 28px;">
+      <h3>✦ Three Evidences of Genuine Salvation (1 John)</h3>
+      <p>The book of 1 John gives three tests by which you can examine your own salvation: <strong>Doctrinal</strong> — do you confess Christ as Lord and God in the flesh? <strong>Moral</strong> — is there a genuine battle against sin and a pattern of growing obedience? <strong>Social</strong> — do you love other believers? These are not conditions for salvation; they are marks of the real thing.</p>
+      <div class="refs">
+        <span class="ref-pill">1 John 2:3–6</span><span class="ref-pill">1 John 3:14</span><span class="ref-pill">1 John 4:2</span><span class="ref-pill">1 John 5:1–4</span><span class="ref-pill">2 Peter 1:10</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-icon">✦</span></div>
+
+  <!-- SECTION 8: Summary -->
+  <div class="section" id="summary">
+    <div class="section-label">Summary</div>
+    <h2>The Whole Truth — In Full</h2>
+
+    <div class="truth-block">
+      <h3>What Salvation Is</h3>
+      <p>God's complete rescue of sinful humanity through Jesus Christ's death and resurrection — delivering us from sin's penalty (hell), sin's power (dominion), and one day sin's presence (glorification). It is entirely by grace through faith, not by works.</p>
+      <div class="refs"><span class="ref-pill">Eph 2:8–9</span><span class="ref-pill">Romans 5:8–10</span><span class="ref-pill">1 Corinthians 15:3–4</span></div>
+    </div>
+
+    <div class="truth-block">
+      <h3>What You Become</h3>
+      <p>A new creation. A child of God. Justified, reconciled, adopted, indwelt by the Holy Spirit, freed from sin's slavery, possessing eternal life right now, and being progressively transformed into Christ's image.</p>
+      <div class="refs"><span class="ref-pill">2 Cor 5:17</span><span class="ref-pill">Romans 8:14–17</span><span class="ref-pill">Galatians 2:20</span></div>
+    </div>
+
+    <div class="truth-block">
+      <h3>What You Are Not</h3>
+      <p>You are not immune to sin. You are not instantly perfect. You are not above temptation. You are not free from the struggle of the flesh. But you are never alone, never condemned, never abandoned, and never without the power to overcome.</p>
+      <div class="refs"><span class="ref-pill">1 John 1:8</span><span class="ref-pill">Romans 7:18–25</span><span class="ref-pill">Romans 8:1</span><span class="ref-pill">1 Cor 10:13</span></div>
+    </div>
+
+    <div class="truth-block">
+      <h3>What Your Life Becomes</h3>
+      <p>A journey of sanctification — walking by the Spirit, bearing fruit, renewing your mind, fighting sin with God's power, living in community with God's people, and fulfilling a mission of love and witness in the world. It is the hardest and most beautiful life possible.</p>
+      <div class="refs"><span class="ref-pill">Gal 5:22–25</span><span class="ref-pill">Romans 12:1–2</span><span class="ref-pill">Eph 2:10</span><span class="ref-pill">Matthew 22:37–40</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Closing -->
+<div class="closing">
+  <h2>One Final Word</h2>
+  <p>"For I am convinced that neither death nor life... nor anything else in all creation will be able to separate us from the love of God that is in Christ Jesus our Lord."</p>
+  <p style="font-size: 0.8rem; font-family: 'Cinzel', serif; color: rgba(201,168,76,0.5); letter-spacing: 0.2em; font-style: normal; margin-top: 10px;">— Romans 8:38–39</p>
+  <p style="margin-top: 40px; font-size: 1rem; font-style: normal; font-family: 'Lato', sans-serif; color: rgba(245,237,214,0.5);">Salvation is not the end of the story — it is the beginning.</p>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
